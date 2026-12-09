@@ -1,14 +1,10 @@
 """OpenAerialMap service: reusable fetch-by-id with caching (STAC API)."""
 
-import logging
-
 import httpx
 
 from app.core.cache import DEFAULT_TTL, get_cached, set_cached
 from app.core.config import settings
 from app.services.exceptions import UpstreamUnavailable
-
-logger = logging.getLogger(__name__)
 
 _OAM_COLLECTION = "openaerialmap"
 
