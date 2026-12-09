@@ -11,6 +11,7 @@ import { useDroneProjects } from "./hooks";
 import droneIcon from "../assets/icons/drone.svg";
 import oamIcon from "../assets/icons/oam.svg";
 import { cardClassNames } from "../constants/classNames";
+import { getOamBaseUrl } from "../utils/envConfig";
 
 // Blocks with a "take the course" card fit one card less per page.
 const DRONE_PROJECTS_PER_PAGE = 4;
@@ -87,7 +88,7 @@ function ImageryPage() {
             description={m.imagery_oam_card_description()}
             buttonLabel={m.imagery_oam_card_button()}
             icon="explore"
-            buttonHref="https://map.openaerialmap.org"
+            buttonHref={`${getOamBaseUrl()}/browse`}
           />
         }
         trailingCards={
