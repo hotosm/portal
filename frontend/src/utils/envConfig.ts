@@ -54,6 +54,22 @@ export function getFairModelUrl(modelId: number): string {
 }
 
 /**
+ * OpenAerialMap frontend URLs per environment.
+ */
+const OAM_URLS: Record<Environment, string> = {
+  local: "https://openaerialmap.hotosm.test",
+  test: "https://stage.imagery.hotosm.org",
+  production: "https://imagery.hotosm.org",
+};
+
+/**
+ * Get the OpenAerialMap frontend base URL for the current environment.
+ */
+export function getOamBaseUrl(): string {
+  return OAM_URLS[getEnvironment()];
+}
+
+/**
  * uMap frontend URLs per environment.
  */
 const UMAP_URLS: Record<Environment, string> = {

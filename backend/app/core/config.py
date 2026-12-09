@@ -40,7 +40,7 @@ ENV_DEFAULTS: dict[Environment, dict[str, str]] = {
         "hanko_api_url": "https://dev.login.hotosm.org",
         "drone_tm_base_url": "https://dev.drone.hotosm.org",
         "fair_base_url": "https://fair-dev.hotosm.org",
-        "oam_api_url": "https://api.openaerialmap.org",
+        "oam_api_url": "https://api.stage.imagery.hotosm.org/stac",
         "umap_base_url": "https://umap.hotosm.org",
         "chatmap_base_url": "https://chatmap-dev.hotosm.org/",
         "tasking_manager_api_url": "https://tasking-manager-production-api.hotosm.org/api/v2",
@@ -52,7 +52,7 @@ ENV_DEFAULTS: dict[Environment, dict[str, str]] = {
         "drone_tm_base_url": "https://drone.hotosm.org",
         "drone_tm_api_base_url": "https://api.drone.hotosm.org",
         "fair_base_url": "https://api-prod.fair.hotosm.org",
-        "oam_api_url": "https://api.openaerialmap.org",
+        "oam_api_url": "https://api.imagery.hotosm.org/stac",
         "umap_base_url": "https://umap.hotosm.org",
         "chatmap_base_url": "https://chatmap.hotosm.org",
         "tasking_manager_api_url": "https://tasking-manager-production-api.hotosm.org/api/v2",
@@ -143,7 +143,6 @@ class Settings(BaseSettings):
     fair_api_base_url: str | None = None
     export_tool_api_base_url: str | None = None
     chatmap_api_base_url: str | None = None
-    oam_stac_api_url: str | None = None
 
     # fAIr URL for user-specific endpoints (auth/status, me/models).
     # Defaults to fair_base_url. Override in local dev to point at fair.hotosm.test
@@ -193,7 +192,6 @@ class Settings(BaseSettings):
             ("fair_api_base_url", "fair_base_url", ["/api/v1", "/api"]),
             ("export_tool_api_base_url", "export_tool_base_url", ["/api"]),
             ("chatmap_api_base_url", "chatmap_base_url", ["/api/v1", "/api"]),
-            ("oam_stac_api_url", "oam_api_url", []),
         ]
         for legacy_attr, base_attr, suffixes in legacy_overrides:
             legacy_val = getattr(self, legacy_attr, None)
