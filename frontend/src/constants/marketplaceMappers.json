@@ -1,0 +1,506 @@
+[
+  {
+    "country": "Mexico",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 19.43,
+      "lon": -99.13
+    },
+    "vendors_count": 8
+  },
+  {
+    "country": "Guatemala",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 14.63,
+      "lon": -90.51
+    },
+    "vendors_count": 4
+  },
+  {
+    "country": "Honduras",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 14.07,
+      "lon": -87.19
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "El Salvador",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 13.69,
+      "lon": -89.22
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Nicaragua",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 12.11,
+      "lon": -86.24
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Costa Rica",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 9.93,
+      "lon": -84.08
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Panama",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 8.98,
+      "lon": -79.52
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Haiti",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 18.59,
+      "lon": -72.31
+    },
+    "vendors_count": 5
+  },
+  {
+    "country": "Dominican Republic",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 18.49,
+      "lon": -69.93
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Cuba",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 23.11,
+      "lon": -82.37
+    },
+    "vendors_count": 1
+  },
+  {
+    "country": "Colombia",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 4.71,
+      "lon": -74.07
+    },
+    "vendors_count": 9
+  },
+  {
+    "country": "Venezuela",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": 10.48,
+      "lon": -66.9
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Ecuador",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": -0.18,
+      "lon": -78.47
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Peru",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": -12.05,
+      "lon": -77.04
+    },
+    "vendors_count": 7
+  },
+  {
+    "country": "Bolivia",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": -16.49,
+      "lon": -68.12
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Brazil",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": -15.79,
+      "lon": -47.88
+    },
+    "vendors_count": 11
+  },
+  {
+    "country": "Paraguay",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": -25.26,
+      "lon": -57.58
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Argentina",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": -34.6,
+      "lon": -58.38
+    },
+    "vendors_count": 6
+  },
+  {
+    "country": "Chile",
+    "region": "Latin America & Caribbean",
+    "location": {
+      "lat": -33.45,
+      "lon": -70.67
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Senegal",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 14.72,
+      "lon": -17.47
+    },
+    "vendors_count": 4
+  },
+  {
+    "country": "Mali",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 12.64,
+      "lon": -8.0
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Burkina Faso",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 12.37,
+      "lon": -1.52
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Niger",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 13.51,
+      "lon": 2.11
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Nigeria",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 9.08,
+      "lon": 7.4
+    },
+    "vendors_count": 13
+  },
+  {
+    "country": "Ghana",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 5.6,
+      "lon": -0.19
+    },
+    "vendors_count": 6
+  },
+  {
+    "country": "Côte d'Ivoire",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 6.83,
+      "lon": -5.29
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Sierra Leone",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 8.48,
+      "lon": -13.23
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Liberia",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 6.3,
+      "lon": -10.8
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Guinea",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 9.64,
+      "lon": -13.58
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Cameroon",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 3.85,
+      "lon": 11.5
+    },
+    "vendors_count": 5
+  },
+  {
+    "country": "Togo",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 6.13,
+      "lon": 1.22
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Benin",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 6.5,
+      "lon": 2.6
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Morocco",
+    "region": "West & Northern Africa",
+    "location": {
+      "lat": 34.02,
+      "lon": -6.84
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Kenya",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": -1.29,
+      "lon": 36.82
+    },
+    "vendors_count": 11
+  },
+  {
+    "country": "Uganda",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": 0.35,
+      "lon": 32.58
+    },
+    "vendors_count": 9
+  },
+  {
+    "country": "Tanzania",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": -6.16,
+      "lon": 35.75
+    },
+    "vendors_count": 10
+  },
+  {
+    "country": "Ethiopia",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": 9.03,
+      "lon": 38.74
+    },
+    "vendors_count": 5
+  },
+  {
+    "country": "Rwanda",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": -1.94,
+      "lon": 30.06
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Malawi",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": -13.96,
+      "lon": 33.79
+    },
+    "vendors_count": 4
+  },
+  {
+    "country": "Zambia",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": -15.39,
+      "lon": 28.32
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Zimbabwe",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": -17.83,
+      "lon": 31.05
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Mozambique",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": -25.97,
+      "lon": 32.57
+    },
+    "vendors_count": 5
+  },
+  {
+    "country": "Madagascar",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": -18.88,
+      "lon": 47.51
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "South Africa",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": -25.75,
+      "lon": 28.19
+    },
+    "vendors_count": 4
+  },
+  {
+    "country": "Somalia",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": 2.05,
+      "lon": 45.32
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "South Sudan",
+    "region": "Eastern & Southern Africa",
+    "location": {
+      "lat": 4.85,
+      "lon": 31.58
+    },
+    "vendors_count": 1
+  },
+  {
+    "country": "Bangladesh",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": 23.81,
+      "lon": 90.41
+    },
+    "vendors_count": 8
+  },
+  {
+    "country": "Nepal",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": 27.72,
+      "lon": 85.32
+    },
+    "vendors_count": 6
+  },
+  {
+    "country": "India",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": 28.61,
+      "lon": 77.21
+    },
+    "vendors_count": 7
+  },
+  {
+    "country": "Sri Lanka",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": 6.93,
+      "lon": 79.85
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Pakistan",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": 33.68,
+      "lon": 73.05
+    },
+    "vendors_count": 3
+  },
+  {
+    "country": "Myanmar",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": 19.76,
+      "lon": 96.08
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Indonesia",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": -6.21,
+      "lon": 106.85
+    },
+    "vendors_count": 12
+  },
+  {
+    "country": "Philippines",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": 14.6,
+      "lon": 120.98
+    },
+    "vendors_count": 9
+  },
+  {
+    "country": "Timor-Leste",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": -8.56,
+      "lon": 125.57
+    },
+    "vendors_count": 2
+  },
+  {
+    "country": "Papua New Guinea",
+    "region": "Asia-Pacific",
+    "location": {
+      "lat": -9.44,
+      "lon": 147.18
+    },
+    "vendors_count": 3
+  }
+]
