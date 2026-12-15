@@ -232,3 +232,70 @@ html:has(.marketplace-page) {
 .plan-subsection-accordion wa-accordion-item[expanded] .plan-subsection-accordion__chevron {
   rotate: 180deg;
 }
+
+/* Marketplace verified-mappers map: maplibre markers and popup live outside
+   React, so they are styled here, scoped to the section. */
+.marketplace-mappers .marketplace-mappers__pin {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hot-color-red-600);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.marketplace-mappers .marketplace-mappers__pin:focus-visible {
+  outline: 2px solid var(--hot-color-neutral-950);
+  outline-offset: 2px;
+  border-radius: var(--hot-border-radius-small);
+}
+
+.marketplace-mappers .marketplace-mappers__popup .maplibregl-popup-content {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-family: "Archivo", sans-serif;
+  box-shadow: 0 18px 50px 0 #1a292414;
+}
+
+.marketplace-mappers .marketplace-mappers__popup .maplibregl-popup-close-button {
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: var(--hot-border-radius-medium);
+  color: var(--hot-color-gray-600);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.marketplace-mappers .marketplace-mappers__popup .maplibregl-popup-close-button:focus-visible {
+  outline: 2px solid var(--hot-color-neutral-950);
+  outline-offset: 1px;
+}
+
+.marketplace-mappers .marketplace-mappers__popup-content p {
+  margin: 0;
+}
+
+.marketplace-mappers .marketplace-mappers__popup-country {
+  padding-inline-end: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--hot-color-neutral-950);
+}
+
+.marketplace-mappers .marketplace-mappers__popup-region {
+  font-size: 14px;
+  color: var(--hot-color-gray-600);
+}
+
+.marketplace-mappers .marketplace-mappers__popup-count {
+  font-size: 14px;
+  color: var(--hot-color-neutral-950);
+}
