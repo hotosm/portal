@@ -3,6 +3,8 @@ import Dialog from "../components/shared/Dialog";
 import {
   MARKETPLACE_CONTACT_URL,
   MARKETPLACE_FORM_URL,
+  MARKETPLACE_JOIN_INDIVIDUAL_URL,
+  MARKETPLACE_JOIN_ORG_URL,
 } from "../constants/marketplaceData";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { m } from "../paraglide/messages";
@@ -31,6 +33,8 @@ function trackStartYourProject() {
 function MarketplacePage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isJoinOrgOpen, setIsJoinOrgOpen] = useState(false);
+  const [isJoinIndividualOpen, setIsJoinIndividualOpen] = useState(false);
 
   usePageMeta({
     title: m.marketplace_meta_title(),
@@ -61,7 +65,10 @@ function MarketplacePage() {
 
       <MarketplaceWhatIs />
       <MarketplaceWhoFor />
-      <MarketplaceVerifiedMappers />
+      <MarketplaceVerifiedMappers
+        onJoinOrg={() => setIsJoinOrgOpen(true)}
+        onJoinIndividual={() => setIsJoinIndividualOpen(true)}
+      />
 
       <MarketplaceHowItWorks />
 
@@ -99,6 +106,40 @@ function MarketplacePage() {
         <iframe
           title={m.marketplace_cta_contact_us()}
           src={MARKETPLACE_CONTACT_URL}
+          width="100%"
+          frameBorder="0"
+          className="block h-[75vh] w-full bg-transparent"
+        />
+      </Dialog>
+
+      <Dialog
+        open={isJoinOrgOpen}
+        className="marketplace-form-dialog"
+        label=" "
+        aria-label={m.marketplace_mappers_join_org()}
+        onWaHide={() => setIsJoinOrgOpen(false)}
+        style={{ "--width": "800px" } as React.CSSProperties}
+      >
+        <iframe
+          title={m.marketplace_mappers_join_org()}
+          src={MARKETPLACE_JOIN_ORG_URL}
+          width="100%"
+          frameBorder="0"
+          className="block h-[75vh] w-full bg-transparent"
+        />
+      </Dialog>
+
+      <Dialog
+        open={isJoinIndividualOpen}
+        className="marketplace-form-dialog"
+        label=" "
+        aria-label={m.marketplace_mappers_join_individual()}
+        onWaHide={() => setIsJoinIndividualOpen(false)}
+        style={{ "--width": "800px" } as React.CSSProperties}
+      >
+        <iframe
+          title={m.marketplace_mappers_join_individual()}
+          src={MARKETPLACE_JOIN_INDIVIDUAL_URL}
           width="100%"
           frameBorder="0"
           className="block h-[75vh] w-full bg-transparent"

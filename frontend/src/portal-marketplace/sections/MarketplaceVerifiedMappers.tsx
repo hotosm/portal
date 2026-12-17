@@ -1,7 +1,6 @@
 import { Suspense, lazy } from "react";
 import Button from "../../components/shared/Button";
 import Card from "../../components/shared/Card";
-import Icon from "../../components/shared/Icon";
 import { getMarketplaceMappersStats } from "../../constants/marketplaceData";
 import { m } from "../../paraglide/messages";
 import { getLocale } from "../../paraglide/runtime";
@@ -16,7 +15,15 @@ const statCardClassName =
 const bigNumberClassName =
   "m-0 text-2xl font-semibold leading-[1.2] md:text-3xl";
 
-function MarketplaceVerifiedMappers() {
+interface MarketplaceVerifiedMappersProps {
+  onJoinOrg: () => void;
+  onJoinIndividual: () => void;
+}
+
+function MarketplaceVerifiedMappers({
+  onJoinOrg,
+  onJoinIndividual,
+}: MarketplaceVerifiedMappersProps) {
   const stats = getMarketplaceMappersStats();
   const locale = getLocale();
   const numberFormat = new Intl.NumberFormat(locale);
@@ -102,38 +109,23 @@ function MarketplaceVerifiedMappers() {
           </Suspense>
         </div>
 
-        {/* TODO: replace href="#" once the join URLs exist. */}
         <div className="flex w-full flex-col justify-center gap-md md:w-auto md:flex-row">
           <Button
             variant="danger"
             size="large"
-            href="#"
+            onClick={onJoinOrg}
             className="w-full md:w-auto"
           >
             {m.marketplace_mappers_join_org()}
-            <Icon
-              slot="end"
-              family="classic"
-              variant="solid"
-              name="arrow-up-right-from-square"
-              label=""
-            />
           </Button>
           <Button
             variant="neutral"
             appearance="accent"
             size="large"
-            href="#"
+            onClick={onJoinIndividual}
             className="w-full md:w-auto"
           >
             {m.marketplace_mappers_join_individual()}
-            <Icon
-              slot="end"
-              family="classic"
-              variant="solid"
-              name="arrow-up-right-from-square"
-              label=""
-            />
           </Button>
         </div>
       </div>

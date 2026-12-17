@@ -17,6 +17,14 @@ export const MARKETPLACE_FORM_URL =
 export const MARKETPLACE_CONTACT_URL =
   "https://airtable.com/embed/app1n0WWdVdkFz3cR/paghAAbHRUCnIzk6B/form";
 
+// "Join the team as an organization" Airtable form, embedded by the verified-mappers section.
+export const MARKETPLACE_JOIN_ORG_URL =
+  "https://airtable.com/embed/appuIbm1e66xCKB9J/pagtoVOst78DQdh2Q/form";
+
+// "Join the team as an individual" Airtable form, embedded by the verified-mappers section.
+export const MARKETPLACE_JOIN_INDIVIDUAL_URL =
+  "https://airtable.com/embed/appuIbm1e66xCKB9J/pagOtOkX8EndoibSl/form";
+
 export interface MarketplaceFeaturedService {
   id: string;
   title: string;
