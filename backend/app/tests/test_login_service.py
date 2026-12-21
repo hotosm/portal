@@ -161,6 +161,41 @@ async def test_get_public_account_profile_404_returns_none(login_base_url):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(("extra", "expected"), [({"is_verified": True}, True), ({}, False)])
+@respx.mock
+async def test_get_public_account_profile_is_verified(login_base_url, extra, expected):
+    respx.get("http://login-test/api/public/user/ada").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "slug": "ada",
+                "hanko_user_id": "u1",
+                "first_name": "Ada",
+                "last_name": "Lovelace",
+                "picture_url": None,
+                **extra,
+            },
+        )
+    )
+    profile = await login_service.get_public_account_profile("ada")
+    assert profile.is_verified is expected
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("extra", "expected"), [({"is_verified": True}, True), ({}, False)])
+@respx.mock
+async def test_get_public_organization_is_verified(login_base_url, extra, expected):
+    respx.get("http://login-test/api/public/org/hot").mock(
+        return_value=httpx.Response(
+            200,
+            json={"type": "organization", "name": "HOT", "slug": "hot", **extra},
+        )
+    )
+    org = await login_service.get_public_organization("hot")
+    assert org.is_verified is expected
+
+
+@pytest.mark.asyncio
 @respx.mock
 async def test_get_public_user_groups_by_slug_parses(login_base_url):
     respx.get("http://login-test/api/public/user/ada/groups").mock(

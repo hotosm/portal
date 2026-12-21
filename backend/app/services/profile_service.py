@@ -98,6 +98,7 @@ _ORG_PAGE_ONLY_FIELDS = (
     "tagline",
     "video_url",
     "id",
+    "is_verified",
 )
 
 
@@ -145,6 +146,7 @@ async def get_public_profile(db: AsyncSession, slug: str) -> PublicProfileRead |
         first_name=account.first_name,
         last_name=account.last_name,
         picture_url=account.picture_url,
+        is_verified=account.is_verified,
         bio=portal.bio if portal else None,
         location=portal.location if portal else None,
         has_contact=bool(portal and (portal.contact_email or portal.phone or portal.extra_links)),
