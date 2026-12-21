@@ -23,6 +23,7 @@ interface PublicOrgProfile {
   tagline: string | null
   /** A YouTube watch URL (https://www.youtube.com/watch?v=ID), or null. */
   video_url: string | null
+  is_verified: boolean
 }
 
 // The org's locales as the first response reported them, keyed by slug.

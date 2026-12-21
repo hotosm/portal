@@ -3,6 +3,7 @@ import CardDataError from '../components/shared/CardDataError'
 import PageWrapper from '../components/shared/PageWrapper'
 import { RichTextContent } from '../components/shared/RichTextContent'
 import Spinner from '../components/shared/Spinner'
+import VerifiedBadge from '../components/shared/VerifiedBadge'
 import NotFoundPage from '../pages/NotFoundPage'
 import { m } from '../paraglide/messages'
 import { PublicProfileUnavailableError } from '../portal-user-profile/hooks/usePublicProfile'
@@ -69,6 +70,7 @@ function ProfileOrgPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-xl lg:gap-2xl">
           {/* Content language; the UI text inside (language select, note) keeps the page's */}
           <div lang={contentLang} className="min-w-0">
+            {org.is_verified && <div className="mb-md"><VerifiedBadge lang={locale} /></div>}
             <div lang={locale} className="max-w-[160px]">
               <OrgLanguageSelect
                 availableLocales={org.available_locales}

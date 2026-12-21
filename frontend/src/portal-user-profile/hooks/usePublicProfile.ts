@@ -52,6 +52,7 @@ export interface PublicProfile {
   location: string | null;
   /** Contact details aren't in this payload; fetch them with usePublicContact. */
   has_contact: boolean;
+  is_verified: boolean;
   /** Public by design, unlike contact details. */
   openstreetmap_username: string | null;
   tasking_manager_username: string | null;
