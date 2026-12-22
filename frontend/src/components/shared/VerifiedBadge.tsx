@@ -11,9 +11,9 @@ function VerifiedBadge({ lang }: VerifiedBadgeProps) {
   return (
     <span
       lang={lang}
-      className="inline-flex items-center gap-2xs font-sans font-normal text-xs leading-[1.6] whitespace-nowrap text-[var(--hot-color-success-700)]"
+      className="inline-flex items-center gap-2xs font-sans font-normal text-base leading-[1.6] whitespace-nowrap text-[var(--hot-color-success-700)]"
     >
-      <Icon library="bootstrap" name="patch-check-fill" label="" className="text-base" />
+      <Icon library="bootstrap" name="patch-check-fill" label="" className="text-lg" />
       {m.profile_verified_badge()}
     </span>
   );
