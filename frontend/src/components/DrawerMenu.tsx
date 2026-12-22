@@ -11,7 +11,7 @@ const closeDrawer = () => {
 function DrawerMenuContent() {
   return (
     <div className="flex flex-col gap-md">
-      <NavigationMain onLinkClick={closeDrawer} />
+      <NavigationMain layout="drawer" onLinkClick={closeDrawer} />
 
       <div className="flex flex-col gap-md"></div>
     </div>

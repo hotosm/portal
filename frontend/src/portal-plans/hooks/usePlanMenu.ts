@@ -87,7 +87,7 @@ export function usePlanMenu(plan: PlanReadHydrated) {
       onSuccess: () => {
         setConfirmDeleteOpen(false)
         toast.success(m.plan_toast_deleted())
-        navigate(`/${currentLanguage}/plan`)
+        navigate(`/${currentLanguage}/plan?filter=mine`)
       },
     })
   }, [deleteMutation, plan.id, currentLanguage, navigate])
