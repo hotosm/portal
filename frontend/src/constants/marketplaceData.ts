@@ -4,7 +4,6 @@ import featuredFieldImage from "../portal-marketplace/assets/featured-field-mapp
 import practiceDigitisationImage from "../portal-marketplace/assets/practice-digitisation.jpg";
 import practiceFieldImage from "../portal-marketplace/assets/practice-field-mapping.jpg";
 import practiceImageryImage from "../portal-marketplace/assets/practice-imagery.jpg";
-// Sample data until the real verified-mappers source exists.
 import marketplaceMappers from "./marketplaceMappers.json";
 import { m } from "../paraglide/messages";
 import { getLocale } from "../paraglide/runtime";

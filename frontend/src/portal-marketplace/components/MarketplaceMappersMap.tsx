@@ -53,7 +53,10 @@ function createPopupContent(
   regionText.textContent = region;
   const countText = document.createElement("p");
   countText.className = "marketplace-mappers__popup-count";
-  countText.textContent = m.marketplace_mappers_popup_count({ count });
+  countText.textContent =
+    count === 1
+      ? m.marketplace_mappers_popup_count_one()
+      : m.marketplace_mappers_popup_count({ count });
   content.append(title, regionText, countText);
   return content;
 }
@@ -110,10 +113,12 @@ function MarketplaceMappersMap() {
 
     for (const item of mappers) {
       const pin = createPinElement(
-        m.marketplace_mappers_pin_label({
-          country: item.country,
-          count: item.vendors_count,
-        }),
+        item.vendors_count === 1
+          ? m.marketplace_mappers_pin_label_one({ country: item.country })
+          : m.marketplace_mappers_pin_label({
+              country: item.country,
+              count: item.vendors_count,
+            }),
       );
       pin.addEventListener("click", (event) => {
         event.stopPropagation();
