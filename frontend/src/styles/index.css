@@ -81,6 +81,18 @@ hotosm-tool-menu {
   font-weight: var(--hot-font-weight-bold);
 }
 
+/* Makes the "Tools" wa-button trigger look like the links next to it. */
+.nav-main-link::part(base) {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
 html:has(.marketplace-page) {
   scroll-behavior: smooth;
 }

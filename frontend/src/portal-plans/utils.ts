@@ -15,3 +15,8 @@ export function toolColumnChars(projects: HydratedProjectItem[]): number {
     0
   )
 }
+
+/** Read the selected value from a Web Awesome `<wa-select>` change event. */
+export function selectValue(event: unknown): string {
+  return (event as { target: { value?: string } }).target?.value ?? ''
+}

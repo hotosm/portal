@@ -7,6 +7,7 @@ import Select from '../../components/shared/Select'
 import { m } from '../../paraglide/messages'
 import { useMyGroups, useUpdatePlan } from '../hooks'
 import type { EditScope, PlanReadHydrated, PlanUpdate, Visibility } from '../types'
+import { selectValue } from '../utils'
 
 type Scope = 'personal' | 'team' | 'organization'
 
@@ -14,11 +15,6 @@ interface PlanPermissionsDialogProps {
   plan: PlanReadHydrated
   open: boolean
   onClose: () => void
-}
-
-/** Read the selected value from a Web Awesome `<wa-select>` change event. */
-function selectValue(event: unknown): string {
-  return (event as { target: { value?: string } }).target?.value ?? ''
 }
 
 function PlanPermissionsDialog({ plan, open, onClose }: PlanPermissionsDialogProps) {

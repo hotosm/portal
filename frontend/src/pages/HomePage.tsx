@@ -12,7 +12,7 @@ function HomePage() {
   const { isLogin } = useAuth();
   const navigate = useNavigate();
 
-  const planPath = `/${currentLanguage}/plan`;
+  const planPath = `/${currentLanguage}/plan?filter=mine`;
 
   function handlePlanClick() {
     if (isLogin) {
