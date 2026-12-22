@@ -155,6 +155,52 @@ async def test_public_profile_includes_organizations_from_login(client):
 
 
 @pytest.mark.asyncio
+async def test_public_profile_includes_is_verified(client):
+    with (
+        patch(
+            "app.services.profile_service.login_service.get_public_account_profile",
+            new=AsyncMock(return_value=_public_account_profile(is_verified=True)),
+        ),
+        patch(
+            "app.services.profile_service.login_service.get_public_user_groups_by_slug",
+            new=_groups_by_type([], []),
+        ),
+    ):
+        response = await client.get("/api/public/profile/ada")
+    assert response.status_code == 200
+    assert response.json()["is_verified"] is True
+
+
+@pytest.mark.asyncio
+async def test_public_profile_org_listing_omits_is_verified(client):
+    """The badge belongs on the org's own page, not on each listed org."""
+    with (
+        patch(
+            "app.services.profile_service.login_service.get_public_account_profile",
+            new=AsyncMock(return_value=_public_account_profile()),
+        ),
+        patch(
+            "app.services.profile_service.login_service.get_public_user_groups_by_slug",
+            new=_groups_by_type([_public_group(is_verified=True)], []),
+        ),
+    ):
+        response = await client.get("/api/public/profile/ada")
+    assert response.status_code == 200
+    assert "is_verified" not in response.json()["organizations"][0]
+
+
+@pytest.mark.asyncio
+async def test_public_org_page_includes_is_verified(client):
+    with patch(
+        "app.api.routes.public_org.login_service.get_public_organization",
+        new=AsyncMock(return_value=_public_group(is_verified=True)),
+    ):
+        response = await client.get("/api/public/org/hot")
+    assert response.status_code == 200
+    assert response.json()["is_verified"] is True
+
+
+@pytest.mark.asyncio
 async def test_public_profile_includes_teams_from_login(client):
     public_team = _public_group(
         type="team",

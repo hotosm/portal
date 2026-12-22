@@ -7,6 +7,7 @@ import DropdownItem from '../components/shared/DropdownItem'
 import Icon from '../components/shared/Icon'
 import PageWrapper from '../components/shared/PageWrapper'
 import Spinner from '../components/shared/Spinner'
+import VerifiedBadge from '../components/shared/VerifiedBadge'
 import { useAuth } from '../contexts/AuthContext'
 import NotFoundPage from '../pages/NotFoundPage'
 import { m } from '../paraglide/messages'
@@ -298,6 +299,7 @@ function ProfileUserPage() {
         {/* 2 col layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-xl">
           <div>
+            {profile.is_verified && <div className="mb-md"><VerifiedBadge /></div>}
             <section className='mb-2xl'>
               <UserProfileBioField
                 bio={profile.bio}

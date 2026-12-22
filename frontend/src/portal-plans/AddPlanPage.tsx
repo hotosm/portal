@@ -28,7 +28,7 @@ function AddPlanPage() {
   const navigate = useNavigate()
   const { currentLanguage } = useLanguage()
   const { mutateAsync: createPlan, isPending } = useCreatePlan()
-  const planListPath = `/${currentLanguage}/plan`
+  const planListPath = `/${currentLanguage}/plan?filter=mine`
 
   return (
     <>

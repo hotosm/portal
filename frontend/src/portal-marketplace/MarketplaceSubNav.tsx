@@ -1,17 +1,31 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Button from "../components/shared/Button";
 import { m } from "../paraglide/messages";
 
-// Sticky sub-nav height (72px) + 1px
-const ACTIVE_OFFSET = 73;
+// Sticky sub-nav height (61px: 43px item + 2 × 8px padding + 2 × 1px border) + 1px
+const ACTIVE_OFFSET = 62;
 
 export default function MarketplaceSubNav() {
   const items = [
-    { id: "about", label: m.marketplace_subnav_about() },
-    { id: "services", label: m.marketplace_subnav_services() },
-    { id: "contact", label: m.marketplace_subnav_contact() },
+    {
+      id: "verified-mappers",
+      label: m.marketplace_subnav_verified_mappers(),
+      shortLabel: m.marketplace_subnav_verified_mappers_short(),
+    },
+    {
+      id: "how-it-works",
+      label: m.marketplace_subnav_how_it_works(),
+      shortLabel: m.marketplace_subnav_how_it_works_short(),
+    },
+    {
+      id: "faq",
+      label: m.marketplace_subnav_faq(),
+      shortLabel: m.marketplace_subnav_faq_short(),
+    },
   ];
   const [activeId, setActiveId] = useState<string | null>(null);
   const ids = items.map((item) => item.id).join(",");
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const sectionIds = ids.split(",");
@@ -46,22 +60,46 @@ export default function MarketplaceSubNav() {
     };
   }, [ids]);
 
+  // On narrow screens the nav scrolls horizontally: keep the active item in
+  // view by scrolling only the nav (scrollIntoView would move the page too).
+  useEffect(() => {
+    const nav = navRef.current;
+    const item = nav?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!nav || !item) return;
+    const itemLeft = item.offsetLeft;
+    const itemRight = itemLeft + item.offsetWidth;
+    if (itemLeft >= nav.scrollLeft && itemRight <= nav.scrollLeft + nav.clientWidth) {
+      return;
+    }
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nav.scrollTo({
+      left: itemLeft - (nav.clientWidth - item.offsetWidth) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [activeId]);
+
   return (
     <nav
-      className="sticky top-0 z-10 flex h-[72px] w-full items-center justify-center gap-[50px] bg-white border-y border-solid border-[var(--hot-color-blue-50)]"
+      ref={navRef}
+      className="sticky top-0 z-10 flex w-full items-center [justify-content:safe_center] gap-0 overflow-x-auto bg-white py-xs border-y border-solid border-[var(--hot-color-neutral-50)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-2xl md:overflow-visible"
       aria-label="Marketplace sections"
     >
       {items.map((item) => (
-        <a
+        <Button
           key={item.id}
+          variant="neutral"
+          appearance="plain"
           href={`#${item.id}`}
           aria-current={item.id === activeId ? "location" : undefined}
-          className={`nav-main-link flex h-6 min-w-[55px] cursor-pointer items-center justify-center border-0 bg-transparent p-0 font-sans text-base font-medium leading-[120%] text-[var(--wa-color-neutral-on-quiet)] ${
-            item.id === activeId ? "font-bold" : ""
+          className={`shrink-0 [&::part(button)]:h-[43px] max-md:[&::part(button)]:px-3 [&::part(label)]:whitespace-nowrap [&::part(label)]:font-sans [&::part(label)]:text-base [&::part(label)]:text-hot-neutral-950 ${
+            item.id === activeId
+              ? "font-bold [&::part(label)]:font-bold"
+              : "[&::part(label)]:font-medium"
           }`}
         >
-          {item.label}
-        </a>
+          <span className="md:hidden">{item.shortLabel}</span>
+          <span className="hidden md:inline">{item.label}</span>
+        </Button>
       ))}
     </nav>
   );

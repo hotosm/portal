@@ -115,6 +115,7 @@ class PublicProfileRead(BaseModel):
     # check it. Not every course issues one, so an empty list alongside several
     # courses is ordinary. Null means we could not ask at all.
     certificates: list[dict] | None = None
+    is_verified: bool = False
 
 
 class PublicContactRead(BaseModel):
@@ -144,3 +145,4 @@ class PublicOrganizationRead(BaseModel):
     tagline: str | None
     # A YouTube watch URL (https://www.youtube.com/watch?v=ID), or null.
     video_url: str | None
+    is_verified: bool = False

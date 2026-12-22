@@ -4,42 +4,36 @@ import * as m from "../paraglide/messages";
 export interface MenuItem {
   id: string;
   label: () => string;
-  href: string;
+  href?: string;
   description?: string;
   external?: boolean;
   requiresAuth?: boolean;
   icon?: string;
+  children?: MenuItem[];
 }
 
 export const MAIN_MENU_ITEMS: MenuItem[] = [
   {
-    id: "imagery",
-    label: m.section_imagery,
-    href: "/imagery",
-    requiresAuth: false,
-  },
-  {
-    id: "mapping",
-    label: m.section_mapping,
-    href: "/mapping",
-    requiresAuth: false,
-  },
-  {
-    id: "field",
-    label: m.section_field,
-    href: "/field",
-    requiresAuth: false,
-  },
-  {
-    id: "data",
-    label: m.section_data,
-    href: "/data",
-    requiresAuth: false,
+    id: "tools",
+    label: m.section_tools,
+    requiresAuth: true,
+    children: [
+      { id: "imagery", label: m.section_imagery, href: "/imagery" },
+      { id: "mapping", label: m.section_mapping, href: "/mapping" },
+      { id: "field", label: m.section_field, href: "/field" },
+      { id: "data", label: m.section_data, href: "/data" },
+    ],
   },
   {
     id: "plans",
     label: m.section_plan,
     href: "/plan",
+    requiresAuth: false,
+  },
+  {
+    id: "marketplace",
+    label: m.section_marketplace,
+    href: "/marketplace",
     requiresAuth: false,
   },
 ];

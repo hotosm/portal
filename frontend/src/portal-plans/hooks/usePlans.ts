@@ -50,7 +50,7 @@ export function useMyGroups() {
   })
 }
 
-export function useMyPlans() {
+export function useMyPlans({ enabled = true }: { enabled?: boolean } = {}) {
   const { isLogin } = useAuth()
   return useQuery({
     queryKey: planQueryKeys.list(),
@@ -63,7 +63,7 @@ export function useMyPlans() {
     },
     staleTime: STALE_TIME,
     gcTime: GC_TIME,
-    enabled: isLogin,
+    enabled: isLogin && enabled,
     retry: 1,
   })
 }
@@ -317,11 +317,12 @@ interface PublicPlansParams {
   q: string
   org?: string
   page: number
+  enabled?: boolean
 }
 
 // Anonymous list of public plans; the filters and page live in the URL, so the
 // previous page stays on screen while the next one loads.
-export function usePublicPlans({ q, org, page }: PublicPlansParams) {
+export function usePublicPlans({ q, org, page, enabled = true }: PublicPlansParams) {
   return useQuery({
     queryKey: planQueryKeys.publicList({ q, org, page }),
     queryFn: async (): Promise<PublicPlanList> => {
@@ -340,6 +341,7 @@ export function usePublicPlans({ q, org, page }: PublicPlansParams) {
     placeholderData: keepPreviousData,
     staleTime: STALE_TIME,
     gcTime: GC_TIME,
+    enabled,
     retry: 1,
   })
 }

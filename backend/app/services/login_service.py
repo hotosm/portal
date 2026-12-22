@@ -169,6 +169,7 @@ class PublicAccountProfile:
     first_name: str | None
     last_name: str | None
     picture_url: str | None
+    is_verified: bool = False
 
 
 def _login_base_url() -> str:
@@ -275,6 +276,7 @@ async def get_public_account_profile(slug: str) -> PublicAccountProfile | None:
         first_name=data.get("first_name"),
         last_name=data.get("last_name"),
         picture_url=data.get("picture_url"),
+        is_verified=data.get("is_verified", False),
     )
     set_cached(key, profile, _PROFILE_TTL)
     return profile
@@ -304,6 +306,7 @@ class PublicGroup:
     video_url: str | None = None
     # Internal join key (e.g. for the org's plans); never expose to clients.
     id: str | None = None
+    is_verified: bool = False
 
 
 # Shape of a content locale (two-letter ISO 639-1); login decides whether it
@@ -402,5 +405,6 @@ async def get_public_organization(slug: str, locale: str | None = None) -> Publi
         tagline=data.get("tagline"),
         video_url=data.get("video_url"),
         id=data.get("id"),
+        is_verified=data.get("is_verified", False),
     )
     return org

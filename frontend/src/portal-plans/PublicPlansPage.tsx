@@ -1,17 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Input from '../components/shared/Input'
+import Option from '../components/shared/Option'
 import PageWrapper from '../components/shared/PageWrapper'
 import Pagination from '../components/shared/Pagination'
+import Select from '../components/shared/Select'
+import Spinner from '../components/shared/Spinner'
 import { useAuth } from '../contexts/AuthContext'
 import { useLanguage } from '../contexts/LanguageContext'
 import { m } from '../paraglide/messages'
 import { toPlainText } from '../utils/plainText'
+import PlanCard from './components/PlanCard'
 import PlanSectionHeader from './components/PlanSectionHeader'
 import PublicPlanCard from './components/PublicPlanCard'
 import ViewToggle, { type PlanView } from './components/ViewToggle'
-import { PUBLIC_PLANS_PAGE_SIZE, usePublicPlans } from './hooks'
-import type { PublicPlanSummary } from './types'
+import { PUBLIC_PLANS_PAGE_SIZE, useMyPlans, usePublicPlans } from './hooks'
+import type { PlanSummary, PublicPlanSummary } from './types'
+import { selectValue } from './utils'
 
 const DESCRIPTION_MAX_LENGTH = 120
 const SEARCH_DEBOUNCE_MS = 300
@@ -22,9 +27,14 @@ function truncateDescription(description: string | null): string {
   return `${text.slice(0, DESCRIPTION_MAX_LENGTH)}...`
 }
 
-function matchesSearch(plan: PublicPlanSummary, needle: string): boolean {
+// /api/plans returns a shorter summary than /api/plans/public.
+function isPublicSummary(plan: PlanSummary | PublicPlanSummary): plan is PublicPlanSummary {
+  return 'created_at' in plan
+}
+
+function matchesSearch(plan: PlanSummary | PublicPlanSummary, needle: string): boolean {
   if (!needle) return true
-  const createdBy = plan.group_name ?? plan.owner_name ?? ''
+  const createdBy = isPublicSummary(plan) ? (plan.group_name ?? plan.owner_name ?? '') : ''
   return plan.name.toLowerCase().includes(needle) || createdBy.toLowerCase().includes(needle)
 }
 
@@ -62,14 +72,19 @@ function PlanAuthor({ plan }: { plan: PublicPlanSummary }) {
 
 function PublicPlansPage() {
   const { currentLanguage } = useLanguage()
-  const { isLogin } = useAuth()
+  const { isLogin, isAuthLoading } = useAuth()
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const q = searchParams.get('q') ?? ''
   const page = parsePage(searchParams.get('page'))
   const view = parseView(searchParams.get('view'))
 
   const [searchText, setSearchText] = useState(q)
-  const { data, isLoading, isError, isPlaceholderData } = usePublicPlans({ q, page })
+  const isMine = searchParams.get('filter') === 'mine' && (isLogin || isAuthLoading)
+  const publicQuery = usePublicPlans({ q, page, enabled: !isMine })
+  const myQuery = useMyPlans({ enabled: isMine })
+  const isMineLoading = isMine && (isAuthLoading || myQuery.isLoading)
+  const { isLoading, isError } = isMine ? myQuery : publicQuery
 
   // Keep the input in sync when the URL changes from outside (back/forward).
   useEffect(() => {
@@ -91,6 +106,16 @@ function PublicPlansPage() {
     return () => clearTimeout(timer)
   }, [searchText, q, setSearchParams])
 
+  const setFilter = (value: string) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev)
+      if (value === 'mine') next.set('filter', 'mine')
+      else next.delete('filter')
+      next.delete('page')
+      return next
+    })
+  }
+
   const setView = (value: PlanView) => {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev)
@@ -109,62 +134,84 @@ function PublicPlansPage() {
     })
   }
 
-  // The server query is debounced, so narrow the rows already on screen as the
-  // user types and let the server result replace them once it arrives.
+  // The public query is debounced, so narrow the rows already on screen as the
+  // user types and let the server result replace them once it arrives. My plans
+  // arrive all at once and are only filtered here.
   const needle = searchText.trim().toLowerCase()
-  const isSearching = needle !== q.toLowerCase() || isPlaceholderData
-  const loadedPlans = data?.items
+  const isSearching = !isMine && (needle !== q.toLowerCase() || publicQuery.isPlaceholderData)
+  const loadedPlans: (PlanSummary | PublicPlanSummary)[] | undefined = isMine
+    ? myQuery.data
+    : publicQuery.data?.items
   const plans = useMemo(
     () => (loadedPlans ?? []).filter((plan) => matchesSearch(plan, needle)),
     [loadedPlans, needle]
   )
-  const total = data?.total ?? 0
-  const totalPages = Math.ceil(total / PUBLIC_PLANS_PAGE_SIZE)
+  const total = (isMine ? myQuery.data?.length : publicQuery.data?.total) ?? 0
+  const totalPages = isMine ? 1 : Math.ceil(total / PUBLIC_PLANS_PAGE_SIZE)
+  const isTotalKnown = loadedPlans !== undefined && !isMineLoading && !isError
+  const publicCount =
+    total === 1 ? m.plan_public_count_one() : m.plan_public_count({ count: total })
+  const mineCount = total === 1 ? m.plan_mine_count_one() : m.plan_mine_count({ count: total })
 
   return (
     <>
       <PlanSectionHeader
-        buttonText={isLogin ? m.plan_public_see_my_plans() : undefined}
-        buttonLink={isLogin ? `/${currentLanguage}/plan` : undefined}
-        breadcrumbs={[
-          { label: m.plan_header(), href: `/${currentLanguage}/plan` },
-          { label: m.plan_public_title() },
-        ]}
+        buttonText={isLogin ? m.plan_page_new_button() : undefined}
+        onButtonClick={() => navigate(`/${currentLanguage}/plan/new`)}
       >
-        <strong>{m.plan_public_title()}</strong>
+        <strong>{m.plan_header()}</strong>
       </PlanSectionHeader>
 
       <PageWrapper>
         <p className="mb-lg max-w-5xl">{m.plan_public_intro()}</p>
 
-        {data && (
-          <p className="mb-lg text-sm text-hot-gray-500">
-            {total === 1 ? m.plan_public_count_one() : m.plan_public_count({ count: total })}
-          </p>
-        )}
+        {/* The non-breaking space keeps the line's height while there is no total. */}
+        <p className="mb-lg text-sm text-hot-gray-500">
+          {isTotalKnown ? (isMine ? mineCount : publicCount) : '\u00A0'}
+        </p>
 
         <div className="mb-lg flex flex-col gap-md md:flex-row md:items-end">
           <div className="w-full md:w-[380px]">
             <Input
               type="text"
               label={m.plan_public_search_label()}
-              placeholder={m.plan_public_search_placeholder()}
+              placeholder={
+                isMine ? m.plan_mine_search_placeholder() : m.plan_public_search_placeholder()
+              }
               value={searchText}
               onInput={(e) => setSearchText(e.currentTarget.value ?? '')}
             />
           </div>
+          {isLogin && (
+            <div className="w-full md:w-[200px]">
+              <Select
+                label={m.plan_filter_label()}
+                value={isMine ? 'mine' : 'public'}
+                onChange={(e) => setFilter(selectValue(e))}
+              >
+                <Option value="public">{m.plan_public_title()}</Option>
+                <Option value="mine">{m.plan_mine_title()}</Option>
+              </Select>
+            </div>
+          )}
           <div className="flex items-center gap-md md:ml-auto md:h-[var(--wa-form-control-height)]">
             <ViewToggle value={view} onChange={setView} />
           </div>
         </div>
 
-        {isError && <p className="text-sm text-hot-red-600">{m.plan_public_error()}</p>}
+        {isMineLoading && <Spinner size="md" />}
 
-        {!isError && !isLoading && !isSearching && plans.length === 0 && (
-          <p className="text-sm">{m.plan_public_empty()}</p>
+        {!isMineLoading && isError && (
+          <p className="text-sm text-hot-red-600">
+            {isMine ? m.plan_list_error() : m.plan_public_error()}
+          </p>
         )}
 
-        {plans.length > 0 && (
+        {!isError && !isLoading && !isMineLoading && !isSearching && plans.length === 0 && (
+          <p className="text-sm">{isMine ? m.plan_mine_empty() : m.plan_public_empty()}</p>
+        )}
+
+        {!isMineLoading && plans.length > 0 && (
           <div
             aria-busy={isSearching}
             className={`relative ${VIEW_FADE_CLASSES} ${isSearching ? 'opacity-60' : 'opacity-100'}`}
@@ -178,9 +225,11 @@ function PublicPlansPage() {
                 <thead>
                   <tr className="border-b border-hot-gray-200 text-sm text-hot-neutral-800">
                     <th className="py-sm font-semibold">{m.plan_public_col_plan()}</th>
-                    <th className="hidden py-sm pr-md font-semibold md:table-cell md:w-[280px]">
-                      {m.plan_public_col_org()}
-                    </th>
+                    {!isMine && (
+                      <th className="hidden py-sm pr-md font-semibold md:table-cell md:w-[280px]">
+                        {m.plan_public_col_org()}
+                      </th>
+                    )}
                     <th className="hidden py-sm font-semibold md:table-cell md:w-[100px]">
                       {m.plan_public_col_projects()}
                     </th>
@@ -188,8 +237,9 @@ function PublicPlansPage() {
                 </thead>
                 <tbody>
                   {plans.map((plan) => {
-                    const description = truncateDescription(plan.description)
-                    const hasAuthor = Boolean(plan.group_name ?? plan.owner_name)
+                    const publicPlan = isPublicSummary(plan) ? plan : null
+                    const description = truncateDescription(publicPlan?.description ?? null)
+                    const hasAuthor = Boolean(publicPlan?.group_name ?? publicPlan?.owner_name)
                     return (
                       <tr key={plan.id} className="border-b border-hot-gray-100">
                         <td className="min-w-0 py-md pr-md align-middle">
@@ -204,9 +254,9 @@ function PublicPlansPage() {
                             <p className="m-0 truncate text-sm text-hot-gray-400">{description}</p>
                           )}
                           <p className="m-0 mt-2xs text-sm text-hot-gray-500 md:hidden">
-                            {hasAuthor && (
+                            {publicPlan && hasAuthor && (
                               <>
-                                <PlanAuthor plan={plan} />
+                                <PlanAuthor plan={publicPlan} />
                                 {' · '}
                               </>
                             )}
@@ -216,9 +266,11 @@ function PublicPlansPage() {
                               : m.plan_card_projects_plural()}
                           </p>
                         </td>
-                        <td className="hidden py-md pr-md align-middle font-semibold text-hot-neutral-800 md:table-cell">
-                          <PlanAuthor plan={plan} />
-                        </td>
+                        {publicPlan && (
+                          <td className="hidden py-md pr-md align-middle font-semibold text-hot-neutral-800 md:table-cell">
+                            <PlanAuthor plan={publicPlan} />
+                          </td>
+                        )}
                         <td className="hidden py-md align-middle text-hot-gray-500 md:table-cell">
                           {plan.project_count}
                         </td>
@@ -238,9 +290,13 @@ function PublicPlansPage() {
                 {m.plan_public_showing({ shown: plans.length, total })}
               </p>
               <div className="grid grid-cols-1 gap-lg md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {plans.map((plan) => (
-                  <PublicPlanCard key={plan.id} plan={plan} />
-                ))}
+                {plans.map((plan) =>
+                  isPublicSummary(plan) ? (
+                    <PublicPlanCard key={plan.id} plan={plan} />
+                  ) : (
+                    <PlanCard key={plan.id} plan={plan} />
+                  )
+                )}
               </div>
             </div>
           </div>
